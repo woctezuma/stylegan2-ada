@@ -62,6 +62,8 @@ This repository supersedes the original [StyleGAN2](https://github.com/NVlabs/st
 
 The generator and discriminator networks rely heavily on custom TensorFlow ops that are compiled on the fly using NVCC. On Windows, the compilation requires Microsoft Visual Studio to be in `PATH`. We recommend installing [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/) and adding it into `PATH` using `"C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Auxiliary\Build\vcvars64.bat"`.
 
+See the [legacy maintenance guide](./docs/maintenance.md) for the pinned Docker environment, smoke tests, GPU validation, and dependency audits.
+
 ## Getting started
 
 Pre-trained networks are stored as `*.pkl` files that can be referenced using local filenames or URLs:
