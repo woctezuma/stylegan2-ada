@@ -1,0 +1,11 @@
+.git
+.github
+.cache
+out
+training-runs
+**/__pycache__
+**/*.py[cod]
+**/*.pkl
+**/*.tfrecords
+**/*.labels
+**/*.npz
