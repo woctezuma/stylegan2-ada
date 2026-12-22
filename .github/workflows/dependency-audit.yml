@@ -1,0 +1,39 @@
+name: Dependency audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+  push:
+    paths:
+      - Dockerfile
+      - requirements.txt
+  pull_request:
+    paths:
+      - Dockerfile
+      - requirements.txt
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pip-audit
+        run: python -m pip install --disable-pip-version-check --no-cache-dir pip-audit==2.7.3
+      - name: Audit pinned Python dependencies
+        id: audit
+        continue-on-error: true
+        run: pip-audit --no-deps --disable-pip --progress-spinner off --requirement requirements.txt --format json --output pip-audit.json
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pip-audit-report
+          path: pip-audit.json
+          if-no-files-found: error
+          retention-days: 30
